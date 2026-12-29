@@ -1,0 +1,12 @@
+{
+  // Mini App front-end build output, hosted by Telegram Serverless.
+  "static": {
+    "source": "dist"
+  },
+  // Reminder scan every minute (cron is UTC; the task itself works in
+  // Asia/Tehran wall-clock, like the old bot).
+  "schedules": {
+    "reminders": { "task": "reminders", "cron": "* * * * *" }
+  },
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json"
+}

@@ -1,0 +1,35 @@
+# Telegram Serverless CLI state: credentials, snapshot, cached layout.
+# Never commit — it holds the CLI access token.
+.tgcloud/
+
+# Dependencies
+node_modules/
+
+# Local deploy helpers tied to the maintainer's own setup
+# (vault-surrogate based; forkers use the standard `npx tgcloud login` flow)
+scripts/tgcloud.py
+scripts/patch-cli.mjs
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.local.json
+
+# Databases and runtime state
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Logs and coverage
+*.log
+coverage/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
