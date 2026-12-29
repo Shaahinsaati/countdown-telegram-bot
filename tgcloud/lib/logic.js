@@ -149,7 +149,7 @@ export function dueReminders(row, now) {
 }
 
 export const REMINDER_TITLES = {
-  day: { fa: '🔔 یادآوری\n', en: '🔔 Reminder\n' },
-  hour: { fa: '⏰ یک ساعت دیگر\n', en: '⏰ In 1 hour\n' },
-  attime: { fa: '⏰ الان وقتشه!\n', en: "⏰ It's time!\n" },
+  day: { fa: '\u200F🔔 یادآوری\n', en: '🔔 Reminder\n' },
+  hour: { fa: '\u200F⏰ یک ساعت دیگر\n', en: '⏰ In 1 hour\n' },
+  attime: { fa: '\u200F⏰ الان وقتشه!\n', en: "⏰ It's time!\n" },
 };

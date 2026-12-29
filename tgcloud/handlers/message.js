@@ -88,7 +88,7 @@ async function handleCommand(chatId, text) {
     }).run();
     const row = await db.select().from(countdowns)
       .where(eq(countdowns.id, res.lastInsertRowid)).get();
-    return (fa ? 'اضافه شد ✅\n' : 'Added ✅\n') + describe(row, on, lang, calendar);
+    return (fa ? '\u200F✅ اضافه شد\n' : 'Added ✅\n') + describe(row, on, lang, calendar);
   }
 
   if (cmd === '/birthday') {
@@ -109,7 +109,7 @@ async function handleCommand(chatId, text) {
     }).run();
     const row = await db.select().from(countdowns)
       .where(eq(countdowns.id, res.lastInsertRowid)).get();
-    return (fa ? 'اضافه شد ✅\n' : 'Added ✅\n') + describe(row, on, lang, calendar);
+    return (fa ? '\u200F✅ اضافه شد\n' : 'Added ✅\n') + describe(row, on, lang, calendar);
   }
 
   if (cmd === '/list' || cmd === '/next') {
@@ -127,7 +127,7 @@ async function handleCommand(chatId, text) {
       return (fa ? 'نزدیک‌ترین:\n' : 'Next up:\n')
         + describe(upcoming[0], on, lang, calendar);
     }
-    return rows.map((r) => describe(r, on, lang, calendar)).join('\n');
+    return rows.map((r) => describe(r, on, lang, calendar)).join('\n\n');
   }
 
   if (cmd === '/delete') {
@@ -135,7 +135,7 @@ async function handleCommand(chatId, text) {
     if (!/^\d+$/.test(idText)) return 'Usage: /delete 3  (ids are shown in /list)';
     const res = await db.delete(countdowns).where(and(
       eq(countdowns.id, Number(idText)), eq(countdowns.chatId, chatId))).run();
-    if (res.rowsAffected) return fa ? 'حذف شد 🗑️' : 'Deleted 🗑️';
+    if (res.rowsAffected) return fa ? '\u200F🗑️ حذف شد' : 'Deleted 🗑️';
     return fa ? 'شمارشی با این شماره نیست.' : 'No countdown with that id in this chat.';
   }
 

@@ -55,7 +55,7 @@ test('tehran clock', () => {
 
 test('describe fa/en', () => {
   const row = { id: 3, kind: 'event', title: 'امتحان', eventDate: '2026-12-30', eventTime: '11:30' };
-  assert.match(describe(row, '2026-12-29', 'fa', 'jalali'), /#۳ ⏳ امتحان — .* ساعت ۱۱:۳۰ \(فردا\)/);
+  assert.match(describe(row, '2026-12-29', 'fa', 'jalali'), /⏳ امتحان — شمارهٔ ۳\n.*📅 .*، ساعت ۱۱:۳۰\n.*⏳ فردا/);
   const b = { id: 1, kind: 'birthday', title: 'Sara', month: 3, day: 14 };
   assert.match(describe(b, '2026-12-29', 'en', 'gregorian'), /Sara's birthday/);
   assert.equal(formatDate('2026-12-26', 'en', 'jalali').includes('1405'), true);

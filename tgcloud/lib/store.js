@@ -111,7 +111,7 @@ export async function applyOp(chatId, payload) {
       const res = await db.insert(countdowns).values({ chatId, ...values }).run();
       const row = await db.select().from(countdowns)
         .where(eq(countdowns.id, res.lastInsertRowid)).get();
-      return { ok: true, message: (fa ? 'اضافه شد ✅\n' : 'Added ✅\n')
+      return { ok: true, message: (fa ? '\u200F✅ اضافه شد\n' : 'Added ✅\n')
         + describe(row, on, lang, calendar) };
     }
     // edit: by id first, then old_title/old_date fallback (just-added items
@@ -133,7 +133,7 @@ export async function applyOp(chatId, payload) {
       .where(eq(countdowns.id, target.id)).run();
     const row = await db.select().from(countdowns)
       .where(eq(countdowns.id, target.id)).get();
-    return { ok: true, message: (fa ? 'ویرایش شد ✅\n' : 'Edited ✅\n')
+    return { ok: true, message: (fa ? '\u200F✅ ویرایش شد\n' : 'Edited ✅\n')
       + describe(row, on, lang, calendar) };
   }
 
@@ -154,7 +154,7 @@ export async function applyOp(chatId, payload) {
         deleted = res.rowsAffected;
       }
     }
-    if (deleted) return { ok: true, message: fa ? 'حذف شد 🗑️' : 'Deleted 🗑️' };
+    if (deleted) return { ok: true, message: fa ? '\u200F🗑️ حذف شد' : 'Deleted 🗑️' };
     return { ok: false, message: fa
       ? 'این شمارش قبلاً حذف شده است.' : 'That countdown is already gone.' };
   }
